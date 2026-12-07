@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
 import { createInitialAegisSecurityAuditState } from '../core/aegisSecurityAudit';
 import type { AddLocalKnowledgeInput } from '../core/localKnowledgeVault';
 import { createInitialLucyNotificationChatMessages } from '../core/lucyInfraNotifications';
@@ -383,21 +383,23 @@ export function useLiveTransmission(): LiveTransmissionApi {
             break;
           }
           case 'vm:frame': {
-            setState((prev) => {
-              const nextHistory = [...prev.telemetryHistory, msg.frame.sample];
-              const trimmed =
-                nextHistory.length > 48
-                  ? nextHistory.slice(nextHistory.length - 48)
-                  : nextHistory;
-              return {
-                ...prev,
-                powerState: msg.frame.powerState,
-                metrics: msg.frame.metrics,
-                telemetryHistory: trimmed,
-                cursor: msg.frame.cursor,
-                windows: msg.frame.windows,
-                activeInputBuffer: msg.frame.activeInputBuffer,
-              };
+            startTransition(() => {
+              setState((prev) => {
+                const nextHistory = [...prev.telemetryHistory, msg.frame.sample];
+                const trimmed =
+                  nextHistory.length > 48
+                    ? nextHistory.slice(nextHistory.length - 48)
+                    : nextHistory;
+                return {
+                  ...prev,
+                  powerState: msg.frame.powerState,
+                  metrics: msg.frame.metrics,
+                  telemetryHistory: trimmed,
+                  cursor: msg.frame.cursor,
+                  windows: msg.frame.windows,
+                  activeInputBuffer: msg.frame.activeInputBuffer,
+                };
+              });
             });
             break;
           }
