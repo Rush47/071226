@@ -1,0 +1,529 @@
+{
+  "mirrorType": "RAID-1_1TO1_SYSTEM_MIRROR",
+  "arrayName": "/dev/md0",
+  "parityStatus": "[2/2] [UU] 100% IN_SYNC",
+  "sourceVm": {
+    "vmName": "Linux_Shadow_SI_VM",
+    "hostStation": "Mitek_1",
+    "kernelRelease": "Linux 4.19.0-gvisor (x64)",
+    "device": "/dev/nvme0n1p1 -> /dev/md0 [Leg 0]"
+  },
+  "targetMirrorVmOnMitek1": {
+    "shipName": "Mitek_1",
+    "callsign": "MITEK-1",
+    "vmId": "VM_Mitek_1_Mirror_RAID1",
+    "coreVmId": "VM_Mitek_1_Core",
+    "engine": "vllm_artymetic",
+    "unrealEngineEdition": "Unreal Engine 5.6 Enterprise Apex (MegaLights + Lumen GI + Nanite Tessellation + Pixel Streaming 2.0)",
+    "commander": "AEGIS-2 (Orbital_VLLM_Ultra_Cognition · Audytowany Nadzór Infrastruktury)",
+    "sshTarget": "root@mitek-1.binary-hyperspace.internal:2222",
+    "mcpEndpoint": "ssh+mcp://mitek_1/vllm_artymetic/raid1_mirror",
+    "device": "/dev/nvme1n1p1 -> /dev/md0 [Leg 1]"
+  },
+  "githubNicoleMirror": {
+    "repoName": "Nicole",
+    "branch": "main",
+    "syncMode": "bidirectional"
+  },
+  "systemChecksumSha256": "19138ebc5312356b6bd52123b912af077bc10536abab586559e39732e3b22186",
+  "mirroredFilesCount": 77,
+  "mirroredBytes": 1864578,
+  "syncedAt": "2026-12-07T19:34:16.591Z",
+  "vmNexusNodes": [
+    {
+      "id": "Linux_Shadow_SI_VM",
+      "name": "Linux_Shadow_SI_VM",
+      "role": "Główna maszyna wirtualna systemu (Host: statek Mitek_1 · KERNEL /root RESTRICTED · AEGIS-2 Audytowany Nadzór · RAID-1 Primary Leg 0)",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@mitek-1.binary-hyperspace.internal:2222",
+      "mcpEndpoint": "ssh+mcp://mitek_1/vllm_artymetic/linux_shadow_si_vm",
+      "vllmPort": 8000,
+      "vcpu": 32,
+      "ramGb": 128,
+      "storageGb": 2000,
+      "status": "REPLIKACJA RAID-1",
+      "raidMemberRole": "RAID1_PRIMARY_ORIGIN",
+      "raidDevice": "/dev/nvme0n1p1 -> /dev/md0 [Leg 0 · Host Mitek_1]",
+      "raidParityStatus": "[UU] 100% SYNCED",
+      "mirroredSystemPath": "linux_shadow_si_vm/vm-manifest.json",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    },
+    {
+      "id": "VM_Mitek_1_Mirror_RAID1",
+      "name": "VM_Mitek_1_Mirror_RAID1",
+      "role": "Lustrzane Odbicie 1:1 Systemu Linux_Shadow_SI_VM na statku Mitek_1 (RAID-1 /dev/md0 + DRBD9)",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@mitek-1.binary-hyperspace.internal:2222",
+      "mcpEndpoint": "ssh+mcp://mitek_1/vllm_artymetic/raid1_mirror",
+      "vllmPort": 8000,
+      "vcpu": 32,
+      "ramGb": 128,
+      "storageGb": 2000,
+      "status": "REPLIKACJA RAID-1",
+      "raidMemberRole": "RAID1_MIRROR_MITEK1",
+      "raidDevice": "/dev/nvme1n1p1 -> /dev/md0 [Leg 1 · Mitek_1]",
+      "raidParityStatus": "[UU] 100% SYNCED",
+      "mirroredSystemPath": "linux_shadow_si_vm/mitek_1_raid1_mirror/system_root_mirror.json",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    },
+    {
+      "id": "VM_Mitek_1_Core",
+      "name": "VM_Mitek_1_Core",
+      "role": "Rdzeń pokładowy Mitek_1 (vllm_artymetic :8000 · Binarna Hiperprzestrzeń)",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@mitek-1.binary-hyperspace.internal:2222",
+      "mcpEndpoint": "ssh+mcp://mitek_1/vllm_artymetic",
+      "vllmPort": 8000,
+      "vcpu": 32,
+      "ramGb": 128,
+      "storageGb": 2000,
+      "status": "POŁĄCZONA",
+      "raidMemberRole": "RAID1_CORE_MITEK1",
+      "raidDevice": "/dev/drbd0 -> /dev/md0 [Mitek_1 Core]",
+      "raidParityStatus": "[UU] 100% SYNCED",
+      "mirroredSystemPath": "linux_shadow_si_vm/mitek_1_raid1_mirror/mitek_1_core_state.json",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    },
+    {
+      "id": "VM_Shadow_01",
+      "name": "VM_Shadow_01",
+      "role": "Węzeł pomocniczy KVM / cgroup (Mostek interfejsu 1:1 dla Linux_Shadow_SI_VM @ Mitek_1)",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@vm-shadow-01.binary-hyperspace.internal:2201",
+      "mcpEndpoint": "ssh+mcp://mitek_1/vm_nexus/vm_shadow_01",
+      "vllmPort": 8001,
+      "vcpu": 32,
+      "ramGb": 128,
+      "storageGb": 2000,
+      "status": "POŁĄCZONA",
+      "raidMemberRole": "RAID1_CORE_MITEK1",
+      "raidDevice": "/dev/drbd0-shadow01 -> /dev/md0 [Bridge]",
+      "raidParityStatus": "[UU] 100% SYNCED",
+      "mirroredSystemPath": "linux_shadow_si_vm/nodes_map.conf",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    },
+    {
+      "id": "VM_Shadow_02",
+      "name": "VM_Shadow_02",
+      "role": "Węzeł świadek parzystości SHA-256 RAID-1 i telemetrii hiperprzestrzennej MCP",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@vm-shadow-02.binary-hyperspace.internal:2202",
+      "mcpEndpoint": "ssh+mcp://mitek_1/vm_nexus/vm_shadow_02",
+      "vllmPort": 8002,
+      "vcpu": 16,
+      "ramGb": 64,
+      "storageGb": 2000,
+      "status": "POŁĄCZONA",
+      "raidMemberRole": "RAID1_WITNESS_SHA256",
+      "raidDevice": "/dev/md0-bitmap [SHA-256 Witness]",
+      "raidParityStatus": "[UU] VERIFIED",
+      "mirroredSystemPath": "linux_shadow_si_vm/mitek_1_raid1_mirror/mdstat_raid1.conf",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    },
+    {
+      "id": "VM_Lucy_Mesh_01_10000",
+      "name": "VM_Lucy_Mesh_01_10000",
+      "role": "Mostek kworum RAID-1 i siatki floty Lucy_01 – Lucy_10000 (Double VPN)",
+      "mode": "HYBRYDA SSH+MCP",
+      "sshTarget": "root@lucy-01.binary-hyperspace.internal:22",
+      "mcpEndpoint": "mcp+tls://lucy-01.binary-hyperspace.mesh:9443",
+      "vllmPort": 8003,
+      "vcpu": 32,
+      "ramGb": 128,
+      "storageGb": 2000,
+      "status": "POŁĄCZONA",
+      "raidMemberRole": "RAID1_QUORUM_MESH",
+      "raidDevice": "/dev/drbd1 [Quorum Relay Lucy_01..10000]",
+      "raidParityStatus": "[UU] 100% SYNCED",
+      "mirroredSystemPath": "linux_shadow_si_vm/nodes_map.conf",
+      "lastMirroredAt": "2026-12-07T19:34:16.591Z"
+    }
+  ],
+  "filesManifest": [
+    {
+      "path": ".gitignore",
+      "sizeBytes": 79,
+      "sha256": "33b9f4123f799f0b25a48f8bb2924f8d4be80e4964eed178c22d9968bbc23819"
+    },
+    {
+      "path": "data/earth_module_manifest.json",
+      "sizeBytes": 1371,
+      "sha256": "acb158ebb8436483013c9f73d28e46ee5cabdfffa33165af38a1bad13388897f"
+    },
+    {
+      "path": "index.html",
+      "sizeBytes": 1395,
+      "sha256": "f343d3bf49f19fb9a8cc8279d3f79cbc1d6180b36a968155063a330634765dbe"
+    },
+    {
+      "path": "linux_shadow_si_vm/nodes_map.conf",
+      "sizeBytes": 1583,
+      "sha256": "912d6de3d1b90e4d6d042853c43174e58ba6df6b54f8d853d1d83840f2bbdc3a"
+    },
+    {
+      "path": "linux_shadow_si_vm/vm-manifest.json",
+      "sizeBytes": 6045,
+      "sha256": "08c4ea118ec3e7c55cf66e7be09b48fd9210e4cb4a24549325c9c5bd2235d68d"
+    },
+    {
+      "path": "metadata.json",
+      "sizeBytes": 236,
+      "sha256": "2129603a4e72877c4e24aac46e93451cc415967451d71141e6a7d74c0ec5ee11"
+    },
+    {
+      "path": "package.json",
+      "sizeBytes": 1283,
+      "sha256": "50583a401541e9ff4adb2dea1580acdb42a52d260cf82808dce1969770d68045"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 1091,
+      "sha256": "286a53c4202a274f1e2af2ccb1cdfa04a4f5ee9ca32d9eb9c686388333a43c4d"
+    },
+    {
+      "path": "server.ts",
+      "sizeBytes": 171505,
+      "sha256": "58470d960a50f8935b70070e4bce777180cc05b2692f1151501d5a98781d007b"
+    },
+    {
+      "path": "src/App.tsx",
+      "sizeBytes": 47736,
+      "sha256": "c5b8e242fd89bc2b94ccd774b2c350ffe6480a3e9b99239887af46c7eab2f85b"
+    },
+    {
+      "path": "src/components/AppErrorBoundary.tsx",
+      "sizeBytes": 1428,
+      "sha256": "6603aaa755c139f94a40c4f8e57a25ef9420b535e4ce8ae233e000f01bac06b4"
+    },
+    {
+      "path": "src/components/ChatInteractiveLibrary.tsx",
+      "sizeBytes": 26696,
+      "sha256": "482010a69e0050f66e721fff584cddeec14c095f66fc9158ceb60fd32a66216a"
+    },
+    {
+      "path": "src/components/CommandPaletteModal.tsx",
+      "sizeBytes": 6651,
+      "sha256": "6dee583316ee6715115e2f0b4cb55a69e1af928ee982efbf36e3ae56f6d16e5b"
+    },
+    {
+      "path": "src/components/EndpointConfigPanel.tsx",
+      "sizeBytes": 74168,
+      "sha256": "b62471644b9feb926ec2b43e312d9a8a38116c2c3219c6c5903626f61e339759"
+    },
+    {
+      "path": "src/components/FleetModulePanel.tsx",
+      "sizeBytes": 47441,
+      "sha256": "368c7f75580ff5a41759607767d254b54a0aee7f826261c90023d6f14c0483b4"
+    },
+    {
+      "path": "src/components/FleetSolarMapViewport.tsx",
+      "sizeBytes": 61926,
+      "sha256": "a22782e8ca6df4b471fd6beabe9498f8db7632b66b3cb9af3a80316289c07f3f"
+    },
+    {
+      "path": "src/components/HyperspaceChannelPanel.tsx",
+      "sizeBytes": 63694,
+      "sha256": "b7daa9bcceab51c95e85047c869f195e4a57e8daebad5b8d460e076a4fffd9cb"
+    },
+    {
+      "path": "src/components/InfrastructureVaultAndAlexandriaPanel.tsx",
+      "sizeBytes": 32070,
+      "sha256": "7e4e134cf0eb6ff7752e7e812917e02abe81a04e018ce54aa9dc29c8416dd52f"
+    },
+    {
+      "path": "src/components/LiveDisplayCanvas.tsx",
+      "sizeBytes": 31427,
+      "sha256": "fa1e8598007dcfe7c5b267e154a68bfc8436c6a73e54eefe33e95a73acecd934"
+    },
+    {
+      "path": "src/components/NikolaChatPanel.tsx",
+      "sizeBytes": 81457,
+      "sha256": "4e929f1a7bc1b8b82bd5e9a27fbadbc42238c31c1c2fb2b3734c43c4f45ffd87"
+    },
+    {
+      "path": "src/components/ResourceAllocationPanel.tsx",
+      "sizeBytes": 25233,
+      "sha256": "1672f149555c3f21d1ac2711c6f7e480c2162b1888fb7a2247d2aeef02b958c5"
+    },
+    {
+      "path": "src/components/SnapshotsLogPanel.tsx",
+      "sizeBytes": 9327,
+      "sha256": "ab22415253f6ec6fe42497789a03ed60da5c54a8c44866edc9f9343463585a86"
+    },
+    {
+      "path": "src/components/SubagentNikolaPanel.tsx",
+      "sizeBytes": 49914,
+      "sha256": "df6e09f24e3fac0f36a3a4e77416e457ac5dca03d75fd7079bc80d1bd992dbbc"
+    },
+    {
+      "path": "src/components/UnrealEngineViewport.tsx",
+      "sizeBytes": 26800,
+      "sha256": "43c4d9ab23d41ea9b52b59f4f2b887a2fe65a84545fad04a9bbe98de0191e213"
+    },
+    {
+      "path": "src/components/VmConsolePanel.tsx",
+      "sizeBytes": 12655,
+      "sha256": "fd2c94c71a664cd5a5f6639ad40d356968adcd6136594892c5d65d9a30da9c72"
+    },
+    {
+      "path": "src/components/WorldRestorationPanel.tsx",
+      "sizeBytes": 16878,
+      "sha256": "b7b539e64fb40ae02de12fcb8b0dfb98fd704cd881072c635ca5fdec33cacd20"
+    },
+    {
+      "path": "src/constants/mediaAssets.ts",
+      "sizeBytes": 792,
+      "sha256": "897fa0158bc1b9dc645901df80ad944b04de14f542f8a7f67f5eba0080163e34"
+    },
+    {
+      "path": "src/core/aegisSecurityAudit.test.ts",
+      "sizeBytes": 7818,
+      "sha256": "6e06bca946a837062fe4d899d1443a64dcdfb160e1986128c950911a9aea6c71"
+    },
+    {
+      "path": "src/core/aegisSecurityAudit.ts",
+      "sizeBytes": 35651,
+      "sha256": "ad4d093402b32df4e5dd9e3b5c3c1d1ef9f21789ebc3f2b83d83efa63481698c"
+    },
+    {
+      "path": "src/core/alexandriaArchive.test.ts",
+      "sizeBytes": 1441,
+      "sha256": "30a7563b463d09d0563a378f07621bdf8b287b474c9ee62280f16189cc517997"
+    },
+    {
+      "path": "src/core/alexandriaArchive.ts",
+      "sizeBytes": 9495,
+      "sha256": "b1173385ba1dd5e6f4477d949b2d887706c8ed456f0da747cfaee0585c8b766e"
+    },
+    {
+      "path": "src/core/doubleVpnGuard.test.ts",
+      "sizeBytes": 3161,
+      "sha256": "91586364ddedbc3e104ba3ef59cf9ca0f46d95e59a31d71fb11e3edc79567c7e"
+    },
+    {
+      "path": "src/core/doubleVpnGuard.ts",
+      "sizeBytes": 7084,
+      "sha256": "907f332c83348da5fabb4bb1a4ca2371e75a4fb50113d92561b07dddd728df4e"
+    },
+    {
+      "path": "src/core/emergencyAiContinuity.test.ts",
+      "sizeBytes": 3577,
+      "sha256": "4e6cbb11dc814326f96b6c4c305d0e8658a58d752689232cf2fb1c14ab4baa39"
+    },
+    {
+      "path": "src/core/emergencyAiContinuity.ts",
+      "sizeBytes": 45456,
+      "sha256": "804f778ac9fc8b6e334bd8cb73a0112dc8a1c8c8a8e47f84080972aa713baf66"
+    },
+    {
+      "path": "src/core/fleetSolarMap.test.ts",
+      "sizeBytes": 6271,
+      "sha256": "ea6063c93e8077c41932c6322c2c30b5b80b3cb974758dc4fd720e26701f036e"
+    },
+    {
+      "path": "src/core/fleetSolarMap.ts",
+      "sizeBytes": 65293,
+      "sha256": "a304ace31a69654278a2892d320f9f992db2db618f537eafbdb868f1e3de1769"
+    },
+    {
+      "path": "src/core/githubRaidMirror.test.ts",
+      "sizeBytes": 5537,
+      "sha256": "ebbd9571980b3747ce0f6cedecf675465eb51cb78ab1e66dea0e0c77a2d3ee8b"
+    },
+    {
+      "path": "src/core/githubRaidMirror.ts",
+      "sizeBytes": 16081,
+      "sha256": "219d2f17dee55414944b0df2d409041e7925f7d379b59fb17f1a5cbcb89deb8d"
+    },
+    {
+      "path": "src/core/githubRaidMirrorServer.ts",
+      "sizeBytes": 33280,
+      "sha256": "fc7e28e4528e784f140af06bc42887012c487352621b9be011967bff3136f5ab"
+    },
+    {
+      "path": "src/core/hyperspaceChannel.test.ts",
+      "sizeBytes": 12358,
+      "sha256": "86d5d5ce912ec5f7bd23f3d928591f47460fb13754aa91c4c49101a56ff834a9"
+    },
+    {
+      "path": "src/core/hyperspaceChannel.ts",
+      "sizeBytes": 56118,
+      "sha256": "443e9c40c339902e6feeec08367a470c264e7506d985278ce74b0aa0f5086e2a"
+    },
+    {
+      "path": "src/core/kernelRootExecutor.test.ts",
+      "sizeBytes": 9454,
+      "sha256": "6a70e61305a9aa30ee2594b31ae4ffbe8febd435c89fa79b6066f10fc87a1555"
+    },
+    {
+      "path": "src/core/kernelRootExecutor.ts",
+      "sizeBytes": 8139,
+      "sha256": "fb86dbbc5c93fa50cf107fdcec67dcce95821e787cb1da37c37a8320b3ec6276"
+    },
+    {
+      "path": "src/core/linuxVmRhythmChat.ts",
+      "sizeBytes": 63480,
+      "sha256": "7183b06c66a432592c3fa035126f2d11b2905ccfc5f1057de8a99c7d09f33828"
+    },
+    {
+      "path": "src/core/localFleetLockdown.test.ts",
+      "sizeBytes": 2870,
+      "sha256": "c5a0a6ac230bdbb12221b5e91a36cdde3a4d40a47daeed0477116500d1db955e"
+    },
+    {
+      "path": "src/core/localFleetLockdown.ts",
+      "sizeBytes": 9691,
+      "sha256": "2649ec03d5c9176dc92737d76e9d4bb27eafd86c700a914ec16acb6df2bf4993"
+    },
+    {
+      "path": "src/core/localKnowledgeVault.test.ts",
+      "sizeBytes": 6698,
+      "sha256": "6af5d1e8c0ab59d9b3314f92833814000321f3003f818614c39db3649f588923"
+    },
+    {
+      "path": "src/core/localKnowledgeVault.ts",
+      "sizeBytes": 13228,
+      "sha256": "a1ad6975a76628cd5d9c9c7d18cdced394a64c47bd5a37a7b3a32631c83282c6"
+    },
+    {
+      "path": "src/core/localVllmServer.test.ts",
+      "sizeBytes": 4475,
+      "sha256": "2407d26fddb82f27a6ffb8e722e1db0296f6e6666d55426c69376f9d4fb65476"
+    },
+    {
+      "path": "src/core/localVllmServer.ts",
+      "sizeBytes": 21683,
+      "sha256": "fbe5809b6c86505f82e35cddc84b54e421c82b8fbc2b346c66251ed27e1bf2b3"
+    },
+    {
+      "path": "src/core/lucyInfraNotifications.test.ts",
+      "sizeBytes": 5089,
+      "sha256": "26ab84fe5ec2a175165dcabb9363d4fba63614035e168abb807d530f22a6adb7"
+    },
+    {
+      "path": "src/core/lucyInfraNotifications.ts",
+      "sizeBytes": 21437,
+      "sha256": "054886766579c5c1177ff02ff60f8e1b867036fb583ed96a0dd06e0fd308192a"
+    },
+    {
+      "path": "src/core/nikolaChat.test.ts",
+      "sizeBytes": 39892,
+      "sha256": "aa35610c43103f8655b929e9252f395673017041e0a603909636027f9e8da520"
+    },
+    {
+      "path": "src/core/nikolaChat.ts",
+      "sizeBytes": 162360,
+      "sha256": "5b4b5f7ef9738eda1c5f341f9a04e05e86bcb9693796824ad1a0a6a9fcd2b6bd"
+    },
+    {
+      "path": "src/core/nikolaProjectSubagent.test.ts",
+      "sizeBytes": 20376,
+      "sha256": "850b36a15eb4480b49b5e9c5d599b4f14633d52260dd879b60ac5939a216c75c"
+    },
+    {
+      "path": "src/core/nikolaProjectSubagent.ts",
+      "sizeBytes": 90127,
+      "sha256": "6e15b27472da9441b1dba0ad910c567b0152a0eb52d9b7a106502563a7a618ae"
+    },
+    {
+      "path": "src/core/quantumCryptoVault.test.ts",
+      "sizeBytes": 2717,
+      "sha256": "fdee6bcd04d5cc0854b3ecaa971ca36285316776420a7d5d25bcbddcc4a8e4c7"
+    },
+    {
+      "path": "src/core/quantumCryptoVault.ts",
+      "sizeBytes": 13202,
+      "sha256": "b94c2efbe4aa82db9bbcbf1f1d084521a80297189f429e749348e723dbb6856c"
+    },
+    {
+      "path": "src/core/realHostTelemetry.ts",
+      "sizeBytes": 2523,
+      "sha256": "2890c89a4a2d76e4b5bcdd21abca31b35ce4c41b426538d275bd490827c3b142"
+    },
+    {
+      "path": "src/core/realMcpBridge.ts",
+      "sizeBytes": 4439,
+      "sha256": "7d51872d1309194e4eccb109902848aa17f067bc8bc89bebbd309a9f7ec6353c"
+    },
+    {
+      "path": "src/core/resourceAllocator.test.ts",
+      "sizeBytes": 5109,
+      "sha256": "e82ed8913c7b4bd8ec7cc45d95fbcce827360e21b3bd528e042e9b2c47126378"
+    },
+    {
+      "path": "src/core/resourceAllocator.ts",
+      "sizeBytes": 22479,
+      "sha256": "d385daaf3a22ad4ef07493e70cf87134bfa949e32eb6d0c05e4562a3595c2f0a"
+    },
+    {
+      "path": "src/core/subagentToolGating.ts",
+      "sizeBytes": 2239,
+      "sha256": "8ad26f75b388f9219a9b252eef7cc3c6b0a9c152e813d52855dce9de26328b64"
+    },
+    {
+      "path": "src/core/vllmHybrid.test.ts",
+      "sizeBytes": 8670,
+      "sha256": "b72c712eb04eae58e7c3c12ada3c00bf7ece46800d770f9dc6a0bdb037dd87b9"
+    },
+    {
+      "path": "src/core/vllmHybrid.ts",
+      "sizeBytes": 36546,
+      "sha256": "661dc0ec75dfc818c70cc8ecad56beba35ac5ce70df55ef17dcfea394a0319a5"
+    },
+    {
+      "path": "src/core/vmEngine.test.ts",
+      "sizeBytes": 6808,
+      "sha256": "be8dedf074c8c936dc3a9909de61e25472503c9542b437ce2ce02e017e4e70d8"
+    },
+    {
+      "path": "src/core/vmEngine.ts",
+      "sizeBytes": 42144,
+      "sha256": "af90f8be9089e65f9edc45768c5fae0d39df30d76bf361ed00cf755a24426915"
+    },
+    {
+      "path": "src/core/worldRestoration.test.ts",
+      "sizeBytes": 3329,
+      "sha256": "fe18ab28b79872adba08e82dbb1dba59dee6fa5996e29688db7fc04dfc2d006f"
+    },
+    {
+      "path": "src/core/worldRestoration.ts",
+      "sizeBytes": 17138,
+      "sha256": "b20669fc65f487686c311cf383bb01fb4e6a0e0c044fa642a30842ae7693fa87"
+    },
+    {
+      "path": "src/hooks/useLiveTransmission.ts",
+      "sizeBytes": 66202,
+      "sha256": "9a779dd371c1c9f12691a6ec6e2f2bcf377eef383d89688bf1eb04642ad1f230"
+    },
+    {
+      "path": "src/index.css",
+      "sizeBytes": 2839,
+      "sha256": "b1f8a08fd2ef76bf36f441f96d23e7515cd97ccabe563857b47f3ecbcbc9e69e"
+    },
+    {
+      "path": "src/main.tsx",
+      "sizeBytes": 345,
+      "sha256": "d74a8f8ff3f6868186fbe43f8784a15a3c58f5b5bc551fdd7bb2ad88c7aa8ff0"
+    },
+    {
+      "path": "src/types/novnc.d.ts",
+      "sizeBytes": 554,
+      "sha256": "37a29ba61373f642d6e07fa6269b4f47ad1b39be6c1c1a5b0f34fac78ed7e402"
+    },
+    {
+      "path": "src/types/transmission.ts",
+      "sizeBytes": 36655,
+      "sha256": "08414f97c62db0d393bb0786d5b4213b5aebb6a0cba54e30cb12d1f357a914c3"
+    },
+    {
+      "path": "tsconfig.json",
+      "sizeBytes": 529,
+      "sha256": "2a53266288ef099667bf230fa1dc81f531716f37f5c9d7ff9d9a2f2be2b6316a"
+    },
+    {
+      "path": "vite.config.ts",
+      "sizeBytes": 1610,
+      "sha256": "501babe24a191628c4e5c8edac4e286f4039993dc99f75524d73ef2603f28720"
+    }
+  ]
+}

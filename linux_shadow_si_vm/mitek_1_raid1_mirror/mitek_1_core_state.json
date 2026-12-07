@@ -1,0 +1,32 @@
+{
+  "mirroredAt": "2026-12-07T19:34:16.591Z",
+  "syncRevision": 156,
+  "systemChecksumSha256": "19138ebc5312356b6bd52123b912af077bc10536abab586559e39732e3b22186",
+  "endpoint": {
+    "stationName": "Mitek_1",
+    "vmName": "Linux_Shadow_SI_VM",
+    "engineName": "Unreal Engine 5.6 Enterprise Apex · Silnik AI: Shadow-Nexus-72B-GPU-CPU-Uncensored-FP8 (GPU+CPU vLLM Uncensored · Max Requirements) · RAID-1 [UU] 100%",
+    "kernelVersion": "Linux 4.19.0-gvisor (x64)",
+    "ipAddress": "127.0.0.1",
+    "transportMode": "ue5-pixel-streaming",
+    "remoteWsUrl": "ws://localhost:3000/ws/live-transmission",
+    "quality": "1080p60",
+    "encryptionLabel": "Double VPN + Host Mitek_1 (SSH+MCP) + GPU+CPU vLLM Uncensored + RAID-1 [UU] 100% + Unreal Engine 5.6 Enterprise Apex"
+  },
+  "kernelRoot": {
+    "unlocked": true,
+    "mode": "UNRESTRICTED_KERNEL_ROOT",
+    "allowArbitraryShell": true,
+    "allowFullProjectWrite": true,
+    "autoBypassLocksOnRoot": true,
+    "cwd": "/app/applet",
+    "kernelRelease": "Linux 4.19.0-gvisor (x64)",
+    "executedCount": 1,
+    "lastCommand": "cat /proc/version",
+    "lastExitCode": 0,
+    "unlockedAt": "2026-12-07T18:49:56.534Z"
+  },
+  "fleetAssetsCount": 10,
+  "tacticalContactsCount": 7,
+  "vmNodesCount": 6
+}
