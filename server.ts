@@ -66,6 +66,7 @@ import {
   isLocalOperationPermitted,
   setLocalFleetLockdown,
 } from './src/core/localFleetLockdown.ts';
+import { isTrustedLocalWebSocketOrigin } from './src/core/serverSecurity.ts';
 import {
   createInitialLinuxVmChatUserState,
   synthesizeLinuxVmRhythmReply,
@@ -4119,6 +4120,8 @@ async function startServer(): Promise<void> {
   const wss = new WebSocketServer({
     server: httpServer,
     path: '/ws/live-transmission',
+    verifyClient: (info: { origin: string; req: http.IncomingMessage }) =>
+      isTrustedLocalWebSocketOrigin(info.origin, info.req.headers.host, PORT),
   });
 
   let operatorCounter = 0;
@@ -4627,9 +4630,9 @@ async function startServer(): Promise<void> {
     // fs.watch optional if host kernel limits inotify watches
   }
 
-  httpServer.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '127.0.0.1', () => {
     console.log(
-      `[orbital_station] Live Transmission Server listening on http://0.0.0.0:${PORT} (WS: /ws/live-transmission -> ${vmState.endpoint.vmName})`
+      `[orbital_station] Live Transmission Server listening on http://127.0.0.1:${PORT} (WS: /ws/live-transmission -> ${vmState.endpoint.vmName})`
     );
   });
 }

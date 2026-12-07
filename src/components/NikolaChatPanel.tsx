@@ -1375,6 +1375,12 @@ export const NikolaChatPanel: React.FC<NikolaChatPanelProps> = ({
                       </span>
                       <span className="text-slate-600">·</span>
                       <span className="tabular-nums">{msg.vllmMeta.latencyMs} ms</span>
+                      {msg.vllmMeta.usedFallback && (
+                        <>
+                          <span className="text-slate-600">·</span>
+                          <span className="text-amber-300">odpowiedź lokalna</span>
+                        </>
+                      )}
                     </>
                   )}
                 </div>

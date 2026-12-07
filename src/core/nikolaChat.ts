@@ -92,6 +92,20 @@ export type LiveLlmReplyGenerator = (input: {
   | { ok: false; error: string }
 >;
 
+async function generateLlmReplySafely(
+  generator: LiveLlmReplyGenerator,
+  input: Parameters<LiveLlmReplyGenerator>[0]
+): Promise<Awaited<ReturnType<LiveLlmReplyGenerator>>> {
+  try {
+    return await generator(input);
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : 'Generator LLM zakończył się błędem.',
+    };
+  }
+}
+
 export type SubagentDirectCommandExecutor = (input: {
   command: string;
   agentId: SubagentAgentId;
@@ -2810,6 +2824,7 @@ export async function processNikolaChatMessage(
       : workingState.localVllmServer?.defaultModel ||
         workingState.vllmHybrid.primary.vllmModel ||
         'Shadow-Nexus-72B-GPU-CPU-Uncensored-FP8';
+    let vmUsedFallback = false;
 
     if (!directVmMatched && options.llmGenerator && !workingState.localLockdown?.active && !rootExec) {
       const vmNeedsTools = shouldEnableSubagentTools(
@@ -2818,7 +2833,7 @@ export async function processNikolaChatMessage(
         false,
         'linux_shadow_si_vm'
       );
-      const generated = await options.llmGenerator({
+      const generated = await generateLlmReplySafely(options.llmGenerator, {
         node: workingState.vllmHybrid.primary,
         isFallback: false,
         userText: effectiveText,
@@ -2841,6 +2856,8 @@ export async function processNikolaChatMessage(
         if (generated.updatedState) {
           workingState = generated.updatedState;
         }
+      } else {
+        vmUsedFallback = true;
       }
     }
 
@@ -2893,7 +2910,7 @@ export async function processNikolaChatMessage(
           ? 'subagent.linux_vm.direct_command'
           : 'linux_shadow_si_vm.dual_rhythm.chat',
         latencyMs: vmLatencyMs,
-        usedFallback: false,
+        usedFallback: vmUsedFallback,
         executionMode: 'hybrid-bridge',
       },
     };
@@ -2905,6 +2922,7 @@ export async function processNikolaChatMessage(
       let aegisDualLatencyMs = aegisSynth.latencyMs;
       let aegisDualModel = vmModelUsed;
       let aegisDualSubagentMeta: SubagentExecutionMeta | undefined;
+      let aegisDualUsedFallback = false;
 
       if (!directVmMatched && options.llmGenerator && !workingState.localLockdown?.active && !rootExec) {
         const aegisNeedsTools = shouldEnableSubagentTools(
@@ -2913,7 +2931,7 @@ export async function processNikolaChatMessage(
           false,
           'aegis2'
         );
-        const generatedAegis = await options.llmGenerator({
+        const generatedAegis = await generateLlmReplySafely(options.llmGenerator, {
           node: workingState.vllmHybrid.primary,
           isFallback: false,
           userText: effectiveText,
@@ -2934,6 +2952,8 @@ export async function processNikolaChatMessage(
           if (generatedAegis.updatedState) {
             workingState = generatedAegis.updatedState;
           }
+        } else {
+          aegisDualUsedFallback = true;
         }
       }
 
@@ -2958,7 +2978,7 @@ export async function processNikolaChatMessage(
           model: aegisDualModel,
           mcpTool: 'aegis2.continuity.chat',
           latencyMs: aegisDualLatencyMs,
-          usedFallback: false,
+          usedFallback: aegisDualUsedFallback,
           executionMode: 'hybrid-bridge',
         },
       });
@@ -2972,9 +2992,9 @@ export async function processNikolaChatMessage(
         {
           id: nextChatId('log-linuxvm-chat'),
           ts: nowIso,
-          level: 'info' as const,
+          level: vmUsedFallback ? ('warn' as const) : ('info' as const),
           category: 'chat' as const,
-          message: `Czat Linux_Shadow_SI_VM (DUAL_RHYTHM_AUTOFIT_V2 · spójność ${vmSynth.rhythmMeta.rhythmCoherencePct}% · ${vmModelUsed}): przetworzono w rytmie (${vmLatencyMs} ms).`,
+          message: `Czat Linux_Shadow_SI_VM (DUAL_RHYTHM_AUTOFIT_V2 · spójność ${vmSynth.rhythmMeta.rhythmCoherencePct}% · ${vmModelUsed}): przetworzono w rytmie (${vmLatencyMs} ms)${vmUsedFallback ? ' · użyto lokalnej odpowiedzi po niedostępności generatora LLM' : ''}.`,
         },
         ...workingState.eventLog,
       ].slice(0, 100),
@@ -2986,7 +3006,10 @@ export async function processNikolaChatMessage(
       userMessage,
       replyMessage: linuxVmReply,
       routedNodeId: 'orbital_station',
-      usedFallback: false,
+      usedFallback:
+        vmUsedFallback ||
+        (targetAi === 'dual' &&
+          repliesToAppend.some((reply) => reply.aiIdentity === 'aegis2' && reply.vllmMeta?.usedFallback)),
       needsVaultEncrypt,
     };
   }
@@ -3197,6 +3220,7 @@ export async function processNikolaChatMessage(
     }
 
     // 3) Full Gemini Function-Calling Subagent AEGIS-2 (gating tools only to command/project turns)
+    let aegisUsedFallback = false;
     if (options.llmGenerator && !workingState.localLockdown?.active) {
       const aegisNeedsTools = shouldEnableSubagentTools(
         effectiveText,
@@ -3204,7 +3228,7 @@ export async function processNikolaChatMessage(
         false,
         'aegis2'
       );
-      const generated = await options.llmGenerator({
+      const generated = await generateLlmReplySafely(options.llmGenerator, {
         node: workingState.vllmHybrid.primary,
         isFallback: false,
         userText: effectiveText,
@@ -3272,6 +3296,7 @@ export async function processNikolaChatMessage(
           needsVaultEncrypt,
         };
       }
+      aegisUsedFallback = true;
     }
 
     // 4) Local offline / Air-Gap / Quota fallback for AEGIS-2
@@ -3302,7 +3327,7 @@ export async function processNikolaChatMessage(
         model: aegisModel,
         mcpTool: rootExec ? rootExec.mcpTool : 'aegis2.continuity.chat',
         latencyMs: aegisSynth.latencyMs,
-        usedFallback: false,
+        usedFallback: aegisUsedFallback,
         executionMode: 'hybrid-bridge',
       },
     };
@@ -3313,9 +3338,9 @@ export async function processNikolaChatMessage(
         {
           id: nextChatId('log-aegis-chat'),
           ts: nowIso,
-          level: 'info' as const,
+          level: aegisUsedFallback ? ('warn' as const) : ('info' as const),
           category: 'chat' as const,
-          message: `Czat AEGIS-2 (${aegisModel} @ orbital_station): przetworzono wiadomość bezpośrednio (${aegisSynth.latencyMs} ms).`,
+          message: `Czat AEGIS-2 (${aegisModel} @ orbital_station): przetworzono wiadomość bezpośrednio (${aegisSynth.latencyMs} ms)${aegisUsedFallback ? ' · użyto lokalnej odpowiedzi po niedostępności generatora LLM' : ''}.`,
         },
         ...workingState.eventLog,
       ].slice(0, 100),
@@ -3326,7 +3351,7 @@ export async function processNikolaChatMessage(
       userMessage,
       replyMessage: aegisReply,
       routedNodeId: 'orbital_station',
-      usedFallback: false,
+      usedFallback: aegisUsedFallback,
       needsVaultEncrypt,
     };
   }
@@ -3436,7 +3461,7 @@ export async function processNikolaChatMessage(
     }
 
     if (options.llmGenerator) {
-      const generated = await options.llmGenerator({
+      const generated = await generateLlmReplySafely(options.llmGenerator, {
         node,
         isFallback,
         userText: effectiveText,

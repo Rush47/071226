@@ -772,6 +772,28 @@ describe('Nikola Interactive Chat Engine (root commands + orbital_station vLLM S
     assert.equal(syncedBatch.needsVaultEncrypt, true);
   });
 
+  it('keeps Linux_Shadow_SI_VM and AEGIS-2 chat working when the LLM generator throws', async () => {
+    const initial = createInitialVmState('2026-12-07T00:19:00.000Z');
+    const throwingLlm: import('./nikolaChat.ts').LiveLlmReplyGenerator = async () => {
+      throw new Error('offline');
+    };
+
+    for (const targetAi of ['linux_shadow_si_vm', 'aegis2'] as const) {
+      const result = await processNikolaChatMessage(
+        initial,
+        { text: 'Co ciekawego myślisz o kosmosie?', targetAi },
+        { nowIso: '2026-12-07T00:19:05.000Z', llmGenerator: throwingLlm }
+      );
+
+      assert.equal(result.ok, true);
+      if (!result.ok) continue;
+      assert.equal(result.replyMessage.aiIdentity, targetAi);
+      assert.ok(result.replyMessage.content.trim().length > 0);
+      assert.equal(result.replyMessage.vllmMeta?.usedFallback, true);
+      assert.equal(result.usedFallback, true);
+    }
+  });
+
   it('handles natural multi-turn free-form Polish conversation on Linux_Shadow_SI_VM, AEGIS-2, and Dual without widget/report spam', async () => {
     const { createInitialAegisSecurityAuditState } = await import('./aegisSecurityAudit.ts');
     const { evaluateDualSelfAdaptingRhythm } = await import('./linuxVmRhythmChat.ts');

@@ -14,6 +14,8 @@ npm install
 npm run dev
 ```
 
+Serwer nasłuchuje wyłącznie na `127.0.0.1`; API i WebSocket nie są dostępne z innych urządzeń. WebSocket odrzuca połączenia z obcych źródeł.
+
 ## Testy i budowanie
 ```bash
 npm test
